@@ -438,11 +438,12 @@ async function run(url){
     for(const src of data.images){
       const a=document.createElement('a');a.className='cell';a.href=src;a.target='_blank';a.rel='noopener noreferrer';
       const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';
+      a.appendChild(img);
       img.src='/img?u='+encodeURIComponent(src);
       img.onload=()=>{
         left--;
         if(img.naturalWidth<64||img.naturalHeight<64){a.remove();}
-        else{a.appendChild(img);shown++;}
+        else{shown++;}
         done();
       };
       img.onerror=()=>{
